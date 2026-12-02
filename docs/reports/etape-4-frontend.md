@@ -117,8 +117,9 @@ développement a été déplacée puis remise dans sa colonne d'origine au momen
   changement de statut).
 - Filtres appliqués côté client ; les filtres API existent mais ne sont pas utilisés par le web.
 - Pas d'authentification, de gestion des utilisateurs ni de notifications temps réel.
-- Git n'est pas installé sur la machine : les changements ne sont pas commités.
+- Le dépôt Git a été initialisé après cette étape et publié sur GitHub :
+  https://github.com/taratra31/mini-task-manager.
 
 ## Prochaine étape
 
-En attente de validation de cette étape avant de poursuivre.
+Étape validée. Le projet complet est publié sur GitHub.
