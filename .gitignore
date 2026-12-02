@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+build/
+.next/
+.swc/
+out/
+*.tsbuildinfo
+
+# Tests
+coverage/
+
+# Environment files (examples are committed)
+.env
+.env.*
+!.env.example
+!.env.local.example
+
+# Database (SQLite)
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Prisma generated client (custom output, if used)
+**/src/generated/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# Misc
+.turbo/
+.eslintcache

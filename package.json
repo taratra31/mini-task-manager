@@ -1,0 +1,53 @@
+{
+  "name": "kanban-task-manager",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Monorepo for the Mini Task Manager / Kanban technical test",
+  "packageManager": "npm@11.20.0",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "postinstall": "npm run db:generate",
+    "dev": "npm run build:shared && concurrently -k -n shared,api,web -c blue,green,magenta \"npm:dev:shared\" \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:shared": "npm run dev -w @kanban/shared",
+    "dev:api": "npm run dev -w @kanban/api",
+    "dev:web": "npm run dev -w @kanban/web",
+    "build": "npm run build:shared && npm run build:api && npm run build:web",
+    "build:shared": "npm run build -w @kanban/shared",
+    "build:api": "npm run build -w @kanban/api",
+    "build:web": "npm run build -w @kanban/web",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "test:e2e": "npm run test:e2e -w @kanban/api",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:generate": "npm run db:generate -w @kanban/api",
+    "db:migrate": "npm run db:migrate -w @kanban/api",
+    "db:seed": "npm run db:seed -w @kanban/api",
+    "db:push": "npm run db:push -w @kanban/api",
+    "db:studio": "npm run db:studio -w @kanban/api",
+    "db:reset": "npm run db:reset -w @kanban/api"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "concurrently": "^10.0.7",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.1",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.74.0"
+  },
+  "allowScripts": {
+    "prisma@6.19.3": true,
+    "@prisma/client@6.19.3": true,
+    "@prisma/engines@6.19.3": true,
+    "@parcel/watcher@2.6.0": true
+  }
+}
